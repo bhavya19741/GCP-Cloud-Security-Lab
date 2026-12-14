@@ -1,0 +1,29 @@
+{
+    "total_findings": 3,
+    "findings": [
+        {
+            "severity": "Critical",
+            "issue": "Broad IAM role",
+            "role": "roles/owner",
+            "members": [
+                "user:admin@example.com"
+            ]
+        },
+        {
+            "severity": "Critical",
+            "issue": "Public access detected",
+            "role": "roles/storage.objectViewer",
+            "members": [
+                "allUsers"
+            ]
+        },
+        {
+            "severity": "High",
+            "issue": "Broad IAM role",
+            "role": "roles/editor",
+            "members": [
+                "user:developer@example.com"
+            ]
+        }
+    ]
+}
