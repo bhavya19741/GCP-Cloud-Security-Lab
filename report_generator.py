@@ -225,6 +225,96 @@ footer {{
     margin-top: 40px;
     line-height: 1.6;
 }}
+
+
+* {{
+    box-sizing: border-box;
+}}
+
+body {{
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}}
+
+@media screen and (max-width: 768px) {{
+    body {{
+        padding: 20px !important;
+        margin: 0 !important;
+    }}
+
+    h1 {{
+        font-size: 26px !important;
+    }}
+
+    h2 {{
+        font-size: 21px !important;
+    }}
+
+    table {{
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }}
+}}
+
+@media screen and (max-width: 480px) {{
+    body {{
+        padding: 12px !important;
+    }}
+
+    h1 {{
+        font-size: 22px !important;
+    }}
+
+    h2 {{
+        font-size: 18px !important;
+    }}
+}}
+
+/* Responsive security findings table */
+
+@media screen and (max-width: 768px) {{
+
+    table {{
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }}
+
+    th, td {{
+        min-width: 130px;
+        padding: 12px !important;
+        font-size: 13px !important;
+        line-height: 1.6;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        vertical-align: top;
+    }}
+
+    th:first-child,
+    td:first-child {{
+        min-width: 45px;
+    }}
+
+    th:nth-child(3),
+    td:nth-child(3) {{
+        min-width: 90px;
+    }}
+
+    th:nth-child(5),
+    td:nth-child(5),
+    th:nth-child(6),
+    td:nth-child(6) {{
+        min-width: 220px;
+    }}
+
+    th {{
+        white-space: nowrap;
+    }}
+}}
+
 </style>
 </head>
 
