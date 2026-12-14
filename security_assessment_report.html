@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+<title>GCP Security Assessment Report</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 32px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.subtitle {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 30px 0;
+}
+
+.card {
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.number {
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.critical { color: #f87171; }
+.high { color: #fb923c; }
+.medium { color: #facc15; }
+.low { color: #4ade80; }
+
+.module {
+    background: #1e293b;
+    padding: 18px;
+    margin: 10px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #334155;
+    color: #f8fafc;
+}
+
+footer {
+    color: #94a3b8;
+    margin-top: 40px;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>GCP Cloud Security Assessment Report</h1>
+
+<p class="subtitle">
+    Prepared by Bhavya Kumar<br>
+    Cloud Security Engineering Portfolio<br>
+    Generated: 2026-12-14 16:09 UTC<br>
+    Environment: Synthetic Offline Security Lab
+</p>
+
+
+
+<h2>Executive Summary</h2>
+
+<p>
+    This assessment consolidates security findings
+    from IAM, Cloud Storage, Cloud Audit Logs
+    and VPC Firewall configuration analysis.
+    Findings represent simulated security risks
+    requiring contextual review.
+</p>
+
+<div class="cards">
+
+    <div class="card">
+        Total Findings
+        <div class="number">20</div>
+    </div>
+
+    <div class="card">
+        Critical
+        <div class="number critical">
+            4
+        </div>
+    </div>
+
+    <div class="card">
+        High
+        <div class="number high">
+            12
+        </div>
+    </div>
+
+    <div class="card">
+        Medium
+        <div class="number medium">
+            4
+        </div>
+    </div>
+
+    <div class="card">
+        Low
+        <div class="number low">
+            0
+        </div>
+    </div>
+
+</div>
+
+<h2>Module-wise Assessment</h2>
+
+
+        <div class="module">
+            <span>IAM Security</span>
+            <strong>3 findings</strong>
+        </div>
+        
+        <div class="module">
+            <span>Storage Security</span>
+            <strong>3 findings</strong>
+        </div>
+        
+        <div class="module">
+            <span>Audit Log Monitoring</span>
+            <strong>6 findings</strong>
+        </div>
+        
+        <div class="module">
+            <span>Firewall Security</span>
+            <strong>8 findings</strong>
+        </div>
+        
+
+<h2>Detailed Security Findings</h2>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Module</th>
+    <th>Severity</th>
+    <th>Security Finding</th>
+    <th>Evidence</th>
+    <th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+
+        <tr>
+            <td>1</td>
+            <td>IAM Security</td>
+            <td class="critical">
+                Critical
+            </td>
+            <td>Broad IAM role</td>
+            <td>role: roles/owner; members: [&#x27;user:admin@example.com&#x27;]</td>
+            <td>Review excessive permissions and apply least privilege.</td>
+        </tr>
+        
+        <tr>
+            <td>2</td>
+            <td>IAM Security</td>
+            <td class="critical">
+                Critical
+            </td>
+            <td>Public access detected</td>
+            <td>role: roles/storage.objectViewer; members: [&#x27;allUsers&#x27;]</td>
+            <td>Review excessive permissions and apply least privilege.</td>
+        </tr>
+        
+        <tr>
+            <td>3</td>
+            <td>Storage Security</td>
+            <td class="critical">
+                Critical
+            </td>
+            <td>Public IAM access detected</td>
+            <td>role: roles/storage.objectViewer; member: allUsers</td>
+            <td>Review public access and enforce bucket security controls.</td>
+        </tr>
+        
+        <tr>
+            <td>4</td>
+            <td>Firewall Security</td>
+            <td class="critical">
+                Critical
+            </td>
+            <td>All inbound protocols publicly allowed</td>
+            <td>rule: allow-all-traffic</td>
+            <td>Restrict protocols and source ranges</td>
+        </tr>
+        
+        <tr>
+            <td>5</td>
+            <td>IAM Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Broad IAM role</td>
+            <td>role: roles/editor; members: [&#x27;user:developer@example.com&#x27;]</td>
+            <td>Review excessive permissions and apply least privilege.</td>
+        </tr>
+        
+        <tr>
+            <td>6</td>
+            <td>Storage Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Public Access Prevention not enforced at bucket level</td>
+            <td></td>
+            <td>Review and enforce Public Access Prevention</td>
+        </tr>
+        
+        <tr>
+            <td>7</td>
+            <td>Audit Log Monitoring</td>
+            <td class="high">
+                High
+            </td>
+            <td>IAM policy modification</td>
+            <td>method: SetIamPolicy; principal: admin@example.com; source_ip: 192.0.2.10; timestamp: 2026-12-14T10:00:00Z; status_code: 0</td>
+            <td>Investigate flagged activity and configure monitoring alerts.</td>
+        </tr>
+        
+        <tr>
+            <td>8</td>
+            <td>Audit Log Monitoring</td>
+            <td class="high">
+                High
+            </td>
+            <td>Service account key creation</td>
+            <td>method: google.iam.admin.v1.CreateServiceAccountKey; principal: developer@example.com; source_ip: 192.0.2.20; timestamp: 2026-12-14T10:05:00Z; status_code: 0</td>
+            <td>Investigate flagged activity and configure monitoring alerts.</td>
+        </tr>
+        
+        <tr>
+            <td>9</td>
+            <td>Audit Log Monitoring</td>
+            <td class="high">
+                High
+            </td>
+            <td>Firewall rule creation</td>
+            <td>method: compute.firewalls.insert; principal: network-admin@example.com; source_ip: 192.0.2.30; timestamp: 2026-12-14T10:10:00Z; status_code: 0</td>
+            <td>Investigate flagged activity and configure monitoring alerts.</td>
+        </tr>
+        
+        <tr>
+            <td>10</td>
+            <td>Audit Log Monitoring</td>
+            <td class="high">
+                High
+            </td>
+            <td>Storage bucket deletion</td>
+            <td>method: storage.buckets.delete; principal: developer@example.com; source_ip: 192.0.2.20; timestamp: 2026-12-14T10:15:00Z; status_code: 0</td>
+            <td>Investigate flagged activity and configure monitoring alerts.</td>
+        </tr>
+        
+        <tr>
+            <td>11</td>
+            <td>Audit Log Monitoring</td>
+            <td class="high">
+                High
+            </td>
+            <td>Logging sink deletion</td>
+            <td>method: google.logging.v2.ConfigServiceV2.DeleteSink; principal: admin@example.com; source_ip: 192.0.2.10; timestamp: 2026-12-14T10:20:00Z; status_code: 0</td>
+            <td>Investigate flagged activity and configure monitoring alerts.</td>
+        </tr>
+        
+        <tr>
+            <td>12</td>
+            <td>Firewall Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Public SSH access</td>
+            <td>rule: allow-public-ssh; port: 22</td>
+            <td>Restrict trusted source ranges</td>
+        </tr>
+        
+        <tr>
+            <td>13</td>
+            <td>Firewall Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Public RDP access</td>
+            <td>rule: allow-public-rdp; port: 3389</td>
+            <td>Restrict trusted source ranges</td>
+        </tr>
+        
+        <tr>
+            <td>14</td>
+            <td>Firewall Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Public MySQL access</td>
+            <td>rule: allow-public-database; port: 3306</td>
+            <td>Restrict trusted source ranges</td>
+        </tr>
+        
+        <tr>
+            <td>15</td>
+            <td>Firewall Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Public PostgreSQL access</td>
+            <td>rule: allow-public-database; port: 5432</td>
+            <td>Restrict trusted source ranges</td>
+        </tr>
+        
+        <tr>
+            <td>16</td>
+            <td>Firewall Security</td>
+            <td class="high">
+                High
+            </td>
+            <td>Public Redis access</td>
+            <td>rule: allow-public-database; port: 6379</td>
+            <td>Restrict trusted source ranges</td>
+        </tr>
+        
+        <tr>
+            <td>17</td>
+            <td>Storage Security</td>
+            <td class="medium">
+                Medium
+            </td>
+            <td>Uniform Bucket-Level Access not enabled</td>
+            <td></td>
+            <td>Enable Uniform Bucket-Level Access</td>
+        </tr>
+        
+        <tr>
+            <td>18</td>
+            <td>Audit Log Monitoring</td>
+            <td class="medium">
+                Medium
+            </td>
+            <td>Repeated permission-denied events</td>
+            <td>principal: external@example.com; event_count: 3</td>
+            <td>Investigate flagged activity and configure monitoring alerts.</td>
+        </tr>
+        
+        <tr>
+            <td>19</td>
+            <td>Firewall Security</td>
+            <td class="medium">
+                Medium
+            </td>
+            <td>Firewall logging disabled</td>
+            <td>rule: allow-public-ssh</td>
+            <td>Review and enable firewall logging</td>
+        </tr>
+        
+        <tr>
+            <td>20</td>
+            <td>Firewall Security</td>
+            <td class="medium">
+                Medium
+            </td>
+            <td>Firewall logging disabled</td>
+            <td>rule: allow-all-traffic</td>
+            <td>Review and enable firewall logging</td>
+        </tr>
+        
+</tbody>
+</table>
+</div>
+
+<footer>
+    <strong>GCP Cloud Security Lab</strong><br>
+    Developed by Bhavya Kumar<br>
+    Educational Cybersecurity Portfolio Project<br><br>
+
+    Disclaimer: This report is generated from
+    synthetic offline test data. Findings do not
+    represent confirmed vulnerabilities in a
+    production GCP environment.
+</footer>
+
+</div>
+</body>
+</html>

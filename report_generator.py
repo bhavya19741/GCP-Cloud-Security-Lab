@@ -1,0 +1,350 @@
+
+import json
+from pathlib import Path
+from collections import Counter
+from datetime import datetime, timezone
+from html import escape
+
+
+BASE_DIR = Path(__file__).resolve().parent
+
+REPORT_FILES = {
+    "IAM Security": "iam_audit_report.json",
+    "Storage Security": "storage_audit_report.json",
+    "Audit Log Monitoring": "audit_log_report.json",
+    "Firewall Security": "firewall_audit_report.json"
+}
+
+RECOMMENDATIONS = {
+    "IAM Security":
+        "Review excessive permissions and apply least privilege.",
+    "Storage Security":
+        "Review public access and enforce bucket security controls.",
+    "Audit Log Monitoring":
+        "Investigate flagged activity and configure monitoring alerts.",
+    "Firewall Security":
+        "Restrict inbound traffic and review firewall logging."
+}
+
+
+def generate_report():
+    findings = []
+    module_counts = {}
+    missing_reports = []
+
+    for module, filename in REPORT_FILES.items():
+        path = BASE_DIR / filename
+
+        if not path.exists():
+            missing_reports.append(filename)
+            continue
+
+        with path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        module_findings = data.get("findings", [])
+        module_counts[module] = len(module_findings)
+
+        for finding in module_findings:
+            findings.append({
+                **finding,
+                "module": module
+            })
+
+    severity = Counter(
+        finding.get("severity", "Unknown").title()
+        for finding in findings
+    )
+
+    severity_order = {
+        "Critical": 0,
+        "High": 1,
+        "Medium": 2,
+        "Low": 3
+    }
+
+    findings.sort(
+        key=lambda item: severity_order.get(
+            item.get("severity", "").title(), 4
+        )
+    )
+
+    generated = datetime.now(timezone.utc).strftime(
+        "%Y-%m-%d %H:%M UTC"
+    )
+
+    rows = ""
+
+    for index, finding in enumerate(findings, 1):
+        level = finding.get("severity", "Unknown").title()
+        module = finding["module"]
+        issue = finding.get("issue", "Unknown")
+
+        recommendation = finding.get(
+            "recommendation",
+            RECOMMENDATIONS[module]
+        )
+
+        details = "; ".join(
+            f"{key}: {value}"
+            for key, value in finding.items()
+            if key not in [
+                "severity", "module",
+                "issue", "recommendation"
+            ]
+        )
+
+        rows += f"""
+        <tr>
+            <td>{index}</td>
+            <td>{escape(module)}</td>
+            <td class="{escape(level.lower())}">
+                {escape(level)}
+            </td>
+            <td>{escape(issue)}</td>
+            <td>{escape(details)}</td>
+            <td>{escape(recommendation)}</td>
+        </tr>
+        """
+
+    modules_html = ""
+
+    for module, count in module_counts.items():
+        modules_html += f"""
+        <div class="module">
+            <span>{escape(module)}</span>
+            <strong>{count} findings</strong>
+        </div>
+        """
+
+    warning = ""
+
+    if missing_reports:
+        warning = (
+            "<p class='high'>Missing reports: "
+            + escape(", ".join(missing_reports))
+            + "</p>"
+        )
+
+    html = f"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+<title>GCP Security Assessment Report</title>
+
+<style>
+* {{
+    box-sizing: border-box;
+}}
+
+body {{
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 32px;
+}}
+
+.container {{
+    max-width: 1400px;
+    margin: auto;
+}}
+
+h1 {{
+    color: #38bdf8;
+}}
+
+.subtitle {{
+    color: #94a3b8;
+    line-height: 1.6;
+}}
+
+.cards {{
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 30px 0;
+}}
+
+.card {{
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}}
+
+.number {{
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 12px;
+}}
+
+.critical {{ color: #f87171; }}
+.high {{ color: #fb923c; }}
+.medium {{ color: #facc15; }}
+.low {{ color: #4ade80; }}
+
+.module {{
+    background: #1e293b;
+    padding: 18px;
+    margin: 10px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}}
+
+.table-wrapper {{
+    overflow-x: auto;
+}}
+
+table {{
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+}}
+
+th, td {{
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}}
+
+th {{
+    background: #334155;
+    color: #f8fafc;
+}}
+
+footer {{
+    color: #94a3b8;
+    margin-top: 40px;
+    line-height: 1.6;
+}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>GCP Cloud Security Assessment Report</h1>
+
+<p class="subtitle">
+    Prepared by Bhavya Kumar<br>
+    Cloud Security Engineering Portfolio<br>
+    Generated: {generated}<br>
+    Environment: Synthetic Offline Security Lab
+</p>
+
+{warning}
+
+<h2>Executive Summary</h2>
+
+<p>
+    This assessment consolidates security findings
+    from IAM, Cloud Storage, Cloud Audit Logs
+    and VPC Firewall configuration analysis.
+    Findings represent simulated security risks
+    requiring contextual review.
+</p>
+
+<div class="cards">
+
+    <div class="card">
+        Total Findings
+        <div class="number">{len(findings)}</div>
+    </div>
+
+    <div class="card">
+        Critical
+        <div class="number critical">
+            {severity["Critical"]}
+        </div>
+    </div>
+
+    <div class="card">
+        High
+        <div class="number high">
+            {severity["High"]}
+        </div>
+    </div>
+
+    <div class="card">
+        Medium
+        <div class="number medium">
+            {severity["Medium"]}
+        </div>
+    </div>
+
+    <div class="card">
+        Low
+        <div class="number low">
+            {severity["Low"]}
+        </div>
+    </div>
+
+</div>
+
+<h2>Module-wise Assessment</h2>
+
+{modules_html}
+
+<h2>Detailed Security Findings</h2>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Module</th>
+    <th>Severity</th>
+    <th>Security Finding</th>
+    <th>Evidence</th>
+    <th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+{rows}
+</tbody>
+</table>
+</div>
+
+<footer>
+    <strong>GCP Cloud Security Lab</strong><br>
+    Developed by Bhavya Kumar<br>
+    Educational Cybersecurity Portfolio Project<br><br>
+
+    Disclaimer: This report is generated from
+    synthetic offline test data. Findings do not
+    represent confirmed vulnerabilities in a
+    production GCP environment.
+</footer>
+
+</div>
+</body>
+</html>
+"""
+
+    output = BASE_DIR / "security_assessment_report.html"
+    output.write_text(html, encoding="utf-8")
+
+    print("\n===== GCP SECURITY ASSESSMENT =====")
+    print("Modules processed:", len(module_counts))
+    print("Total findings:", len(findings))
+    print("Critical:", severity["Critical"])
+    print("High:", severity["High"])
+    print("Medium:", severity["Medium"])
+    print("Low:", severity["Low"])
+
+    if missing_reports:
+        print("Missing reports:", ", ".join(missing_reports))
+
+    print("\nReport saved:", output.name)
+
+
+if __name__ == "__main__":
+    generate_report()
