@@ -38,6 +38,22 @@ A hands-on Google Cloud Platform security project focused on IAM auditing, Cloud
 
 Educational project. Assess only cloud resources you own or have explicit authorization to audit.
 
+## 📊 Sample Audit Results
+
+The IAM Security Auditor was successfully tested against a synthetic IAM policy.
+
+| Security Finding | Severity |
+|---|---|
+| Owner role assignment | Critical |
+| Public access (allUsers) | Critical |
+| Editor role assignment | High |
+
+**Total findings detected: 3**
+
+The tool also generates a JSON report containing the identified findings.
+
+Note: These are test results from synthetic policy data, not a live GCP security assessment.
+
 ## 👨‍💻 Author
 
 Bhavya Kumar  
