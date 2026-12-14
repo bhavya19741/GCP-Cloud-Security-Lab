@@ -1,0 +1,59 @@
+{
+    "total_rules_analyzed": 5,
+    "total_findings": 8,
+    "findings": [
+        {
+            "severity": "High",
+            "rule": "allow-public-ssh",
+            "issue": "Public SSH access",
+            "port": 22,
+            "recommendation": "Restrict trusted source ranges"
+        },
+        {
+            "severity": "Medium",
+            "rule": "allow-public-ssh",
+            "issue": "Firewall logging disabled",
+            "recommendation": "Review and enable firewall logging"
+        },
+        {
+            "severity": "High",
+            "rule": "allow-public-rdp",
+            "issue": "Public RDP access",
+            "port": 3389,
+            "recommendation": "Restrict trusted source ranges"
+        },
+        {
+            "severity": "Critical",
+            "rule": "allow-all-traffic",
+            "issue": "All inbound protocols publicly allowed",
+            "recommendation": "Restrict protocols and source ranges"
+        },
+        {
+            "severity": "Medium",
+            "rule": "allow-all-traffic",
+            "issue": "Firewall logging disabled",
+            "recommendation": "Review and enable firewall logging"
+        },
+        {
+            "severity": "High",
+            "rule": "allow-public-database",
+            "issue": "Public MySQL access",
+            "port": 3306,
+            "recommendation": "Restrict trusted source ranges"
+        },
+        {
+            "severity": "High",
+            "rule": "allow-public-database",
+            "issue": "Public PostgreSQL access",
+            "port": 5432,
+            "recommendation": "Restrict trusted source ranges"
+        },
+        {
+            "severity": "High",
+            "rule": "allow-public-database",
+            "issue": "Public Redis access",
+            "port": 6379,
+            "recommendation": "Restrict trusted source ranges"
+        }
+    ]
+}

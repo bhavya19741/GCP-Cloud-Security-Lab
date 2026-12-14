@@ -1,0 +1,72 @@
+
+[
+    {
+        "name": "allow-public-ssh",
+        "direction": "INGRESS",
+        "sourceRanges": ["0.0.0.0/0"],
+        "allowed": [
+            {
+                "IPProtocol": "tcp",
+                "ports": ["22"]
+            }
+        ],
+        "logConfig": {
+            "enable": false
+        }
+    },
+    {
+        "name": "allow-public-rdp",
+        "direction": "INGRESS",
+        "sourceRanges": ["0.0.0.0/0"],
+        "allowed": [
+            {
+                "IPProtocol": "tcp",
+                "ports": ["3389"]
+            }
+        ],
+        "logConfig": {
+            "enable": true
+        }
+    },
+    {
+        "name": "allow-all-traffic",
+        "direction": "INGRESS",
+        "sourceRanges": ["0.0.0.0/0"],
+        "allowed": [
+            {
+                "IPProtocol": "all"
+            }
+        ],
+        "logConfig": {
+            "enable": false
+        }
+    },
+    {
+        "name": "allow-public-database",
+        "direction": "INGRESS",
+        "sourceRanges": ["0.0.0.0/0"],
+        "allowed": [
+            {
+                "IPProtocol": "tcp",
+                "ports": ["3306", "5432", "6379"]
+            }
+        ],
+        "logConfig": {
+            "enable": true
+        }
+    },
+    {
+        "name": "allow-internal-ssh",
+        "direction": "INGRESS",
+        "sourceRanges": ["10.0.0.0/8"],
+        "allowed": [
+            {
+                "IPProtocol": "tcp",
+                "ports": ["22"]
+            }
+        ],
+        "logConfig": {
+            "enable": true
+        }
+    }
+]
