@@ -1,11 +1,45 @@
 
 # GCP Cloud Security Lab
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-![Google Cloud](https://img.shields.io/badge/Google-Cloud-4285F4?logo=googlecloud)
-![Security](https://img.shields.io/badge/Domain-Cloud%20Security-red)
+
+[![CI Status](https://github.com/bhavya19741/GCP-Cloud-Security-Lab/actions/workflows/security-tests.yml/badge.svg)](https://github.com/bhavya19741/GCP-Cloud-Security-Lab/actions)
+![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-blue?logo=python)
+![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Security-4285F4?logo=googlecloud)
+![Tests](https://img.shields.io/badge/Tests-4%20Passed-brightgreen)
+![Bandit](https://img.shields.io/badge/Bandit-0%20Findings-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Environment](https://img.shields.io/badge/Environment-Offline%20Lab-orange)
+![Deployment](https://img.shields.io/badge/GitHub%20Pages-Deployed-success)
+
+## Live Security Dashboard
+
+[![View Live Dashboard](https://img.shields.io/badge/View-Live%20Security%20Dashboard-0284C7?style=for-the-badge)](https://bhavya19741.github.io/GCP-Cloud-Security-Lab/)
+
+Explore the publicly deployed GCP Cloud Security Assessment Report.
+
+| Assessment Metric | Result |
+|---|---:|
+| Security Modules | 4 |
+| Total Simulated Findings | 20 |
+| Critical Findings | 4 |
+| High Findings | 12 |
+| Medium Findings | 4 |
+| Automated Tests Passed | 4/4 |
+| CI Pipeline Jobs Passed | 7/7 |
+| Lines Scanned by Bandit | 592 |
+| Bandit Findings | 0 |
+
+### DevSecOps Implementation
+
+- Automated integration testing using Pytest.
+- Continuous integration using GitHub Actions.
+- Cross-platform validation on Windows and Ubuntu.
+- Python 3.12, 3.13 and 3.14 compatibility.
+- Static Application Security Testing using Bandit.
+- Automated security report generation.
+- Public dashboard deployment using GitHub Pages.
+
+> All assessment findings are based on synthetic offline lab data. Live GCP API integration is planned for a future release.
 
 ## Project Overview
 
