@@ -1,0 +1,22 @@
+{
+    "bucket": "demo-company-storage-bucket",
+    "total_findings": 3,
+    "findings": [
+        {
+            "severity": "Critical",
+            "issue": "Public IAM access detected",
+            "role": "roles/storage.objectViewer",
+            "member": "allUsers"
+        },
+        {
+            "severity": "High",
+            "issue": "Public Access Prevention not enforced at bucket level",
+            "recommendation": "Review and enforce Public Access Prevention"
+        },
+        {
+            "severity": "Medium",
+            "issue": "Uniform Bucket-Level Access not enabled",
+            "recommendation": "Enable Uniform Bucket-Level Access"
+        }
+    ]
+}
