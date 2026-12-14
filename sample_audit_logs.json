@@ -1,0 +1,100 @@
+
+[
+    {
+        "timestamp": "2026-12-14T10:00:00Z",
+        "protoPayload": {
+            "methodName": "SetIamPolicy",
+            "authenticationInfo": {
+                "principalEmail": "admin@example.com"
+            },
+            "requestMetadata": {
+                "callerIp": "192.0.2.10"
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:05:00Z",
+        "protoPayload": {
+            "methodName": "google.iam.admin.v1.CreateServiceAccountKey",
+            "authenticationInfo": {
+                "principalEmail": "developer@example.com"
+            },
+            "requestMetadata": {
+                "callerIp": "192.0.2.20"
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:10:00Z",
+        "protoPayload": {
+            "methodName": "compute.firewalls.insert",
+            "authenticationInfo": {
+                "principalEmail": "network-admin@example.com"
+            },
+            "requestMetadata": {
+                "callerIp": "192.0.2.30"
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:15:00Z",
+        "protoPayload": {
+            "methodName": "storage.buckets.delete",
+            "authenticationInfo": {
+                "principalEmail": "developer@example.com"
+            },
+            "requestMetadata": {
+                "callerIp": "192.0.2.20"
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:20:00Z",
+        "protoPayload": {
+            "methodName": "google.logging.v2.ConfigServiceV2.DeleteSink",
+            "authenticationInfo": {
+                "principalEmail": "admin@example.com"
+            },
+            "requestMetadata": {
+                "callerIp": "192.0.2.10"
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:25:00Z",
+        "protoPayload": {
+            "methodName": "storage.objects.get",
+            "authenticationInfo": {
+                "principalEmail": "external@example.com"
+            },
+            "status": {
+                "code": 7
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:26:00Z",
+        "protoPayload": {
+            "methodName": "storage.objects.get",
+            "authenticationInfo": {
+                "principalEmail": "external@example.com"
+            },
+            "status": {
+                "code": 7
+            }
+        }
+    },
+    {
+        "timestamp": "2026-12-14T10:27:00Z",
+        "protoPayload": {
+            "methodName": "storage.objects.get",
+            "authenticationInfo": {
+                "principalEmail": "external@example.com"
+            },
+            "status": {
+                "code": 7
+            }
+        }
+    }
+]
+

@@ -1,0 +1,57 @@
+{
+    "total_logs_analyzed": 8,
+    "total_findings": 6,
+    "findings": [
+        {
+            "severity": "High",
+            "issue": "IAM policy modification",
+            "method": "SetIamPolicy",
+            "principal": "admin@example.com",
+            "source_ip": "192.0.2.10",
+            "timestamp": "2026-12-14T10:00:00Z",
+            "status_code": 0
+        },
+        {
+            "severity": "High",
+            "issue": "Service account key creation",
+            "method": "google.iam.admin.v1.CreateServiceAccountKey",
+            "principal": "developer@example.com",
+            "source_ip": "192.0.2.20",
+            "timestamp": "2026-12-14T10:05:00Z",
+            "status_code": 0
+        },
+        {
+            "severity": "High",
+            "issue": "Firewall rule creation",
+            "method": "compute.firewalls.insert",
+            "principal": "network-admin@example.com",
+            "source_ip": "192.0.2.30",
+            "timestamp": "2026-12-14T10:10:00Z",
+            "status_code": 0
+        },
+        {
+            "severity": "High",
+            "issue": "Storage bucket deletion",
+            "method": "storage.buckets.delete",
+            "principal": "developer@example.com",
+            "source_ip": "192.0.2.20",
+            "timestamp": "2026-12-14T10:15:00Z",
+            "status_code": 0
+        },
+        {
+            "severity": "High",
+            "issue": "Logging sink deletion",
+            "method": "google.logging.v2.ConfigServiceV2.DeleteSink",
+            "principal": "admin@example.com",
+            "source_ip": "192.0.2.10",
+            "timestamp": "2026-12-14T10:20:00Z",
+            "status_code": 0
+        },
+        {
+            "severity": "Medium",
+            "issue": "Repeated permission-denied events",
+            "principal": "external@example.com",
+            "event_count": 3
+        }
+    ]
+}
