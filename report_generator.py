@@ -96,14 +96,14 @@ def generate_report():
 
         rows += f"""
         <tr>
-            <td>{index}</td>
-            <td>{escape(module)}</td>
-            <td class="{escape(level.lower())}">
+            <td data-label="ID">{index}</td>
+            <td data-label="Module">{escape(module)}</td>
+            <td data-label="Severity" class="{escape(level.lower())}">
                 {escape(level)}
             </td>
-            <td>{escape(issue)}</td>
-            <td>{escape(details)}</td>
-            <td>{escape(recommendation)}</td>
+            <td data-label="Security finding">{escape(issue)}</td>
+            <td data-label="Evidence">{escape(details)}</td>
+            <td data-label="Recommendation">{escape(recommendation)}</td>
         </tr>
         """
 
@@ -236,85 +236,22 @@ body {{
     overflow-wrap: anywhere;
 }}
 
-@media screen and (max-width: 768px) {{
-    body {{
-        padding: 20px !important;
-        margin: 0 !important;
-    }}
-
-    h1 {{
-        font-size: 26px !important;
-    }}
-
-    h2 {{
-        font-size: 21px !important;
-    }}
-
-    table {{
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-    }}
+table {{ table-layout: fixed; }}
+th:first-child {{ width: 4rem; }}
+th:nth-child(3) {{ width: 7rem; }}
+@media (max-width: 960px) {{
+    body {{ padding: clamp(12px, 4vw, 28px); }}
+    h1 {{ font-size: clamp(1.45rem, 5vw, 2rem); }}
+    .cards {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }}
+    .card {{ padding: 14px; overflow-wrap: anywhere; }}
+    .module {{ gap: 12px; }}
+    table, tbody, tr {{ display: block; background: transparent; }}
+    thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }}
+    tr {{ background: #1e293b; border-radius: 12px; margin-bottom: 18px; }}
+    td {{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; line-height: 1.45; }}
+    td::before {{ content: attr(data-label); color: #94a3b8; font-size: .8rem; }}
+    td:last-child {{ border: none; }}
 }}
-
-@media screen and (max-width: 480px) {{
-    body {{
-        padding: 12px !important;
-    }}
-
-    h1 {{
-        font-size: 22px !important;
-    }}
-
-    h2 {{
-        font-size: 18px !important;
-    }}
-}}
-
-/* Responsive security findings table */
-
-@media screen and (max-width: 768px) {{
-
-    table {{
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-    }}
-
-    th, td {{
-        min-width: 130px;
-        padding: 12px !important;
-        font-size: 13px !important;
-        line-height: 1.6;
-        word-break: normal !important;
-        overflow-wrap: break-word !important;
-        vertical-align: top;
-    }}
-
-    th:first-child,
-    td:first-child {{
-        min-width: 45px;
-    }}
-
-    th:nth-child(3),
-    td:nth-child(3) {{
-        min-width: 90px;
-    }}
-
-    th:nth-child(5),
-    td:nth-child(5),
-    th:nth-child(6),
-    td:nth-child(6) {{
-        min-width: 220px;
-    }}
-
-    th {{
-        white-space: nowrap;
-    }}
-}}
-
 </style>
 </head>
 
@@ -386,7 +323,7 @@ body {{
 <h2>Detailed Security Findings</h2>
 
 <div class="table-wrapper">
-<table>
+<table aria-label="Synthetic security findings">
 <thead>
 <tr>
     <th>ID</th>

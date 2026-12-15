@@ -108,85 +108,22 @@ body {
     overflow-wrap: anywhere;
 }
 
-@media screen and (max-width: 768px) {
-    body {
-        padding: 20px !important;
-        margin: 0 !important;
-    }
-
-    h1 {
-        font-size: 26px !important;
-    }
-
-    h2 {
-        font-size: 21px !important;
-    }
-
-    table {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-    }
+table { table-layout: fixed; }
+th:first-child { width: 4rem; }
+th:nth-child(3) { width: 7rem; }
+@media (max-width: 960px) {
+    body { padding: clamp(12px, 4vw, 28px); }
+    h1 { font-size: clamp(1.45rem, 5vw, 2rem); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .card { padding: 14px; overflow-wrap: anywhere; }
+    .module { gap: 12px; }
+    table, tbody, tr { display: block; background: transparent; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { background: #1e293b; border-radius: 12px; margin-bottom: 18px; }
+    td { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; line-height: 1.45; }
+    td::before { content: attr(data-label); color: #94a3b8; font-size: .8rem; }
+    td:last-child { border: none; }
 }
-
-@media screen and (max-width: 480px) {
-    body {
-        padding: 12px !important;
-    }
-
-    h1 {
-        font-size: 22px !important;
-    }
-
-    h2 {
-        font-size: 18px !important;
-    }
-}
-
-/* Responsive security findings table */
-
-@media screen and (max-width: 768px) {
-
-    table {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    th, td {
-        min-width: 130px;
-        padding: 12px !important;
-        font-size: 13px !important;
-        line-height: 1.6;
-        word-break: normal !important;
-        overflow-wrap: break-word !important;
-        vertical-align: top;
-    }
-
-    th:first-child,
-    td:first-child {
-        min-width: 45px;
-    }
-
-    th:nth-child(3),
-    td:nth-child(3) {
-        min-width: 90px;
-    }
-
-    th:nth-child(5),
-    td:nth-child(5),
-    th:nth-child(6),
-    td:nth-child(6) {
-        min-width: 220px;
-    }
-
-    th {
-        white-space: nowrap;
-    }
-}
-
 </style>
 </head>
 
@@ -198,7 +135,7 @@ body {
 <p class="subtitle">
     Prepared by Bhavya Kumar<br>
     Cloud Security Engineering Portfolio<br>
-    Generated: 2026-12-14 16:34 UTC<br>
+    Generated: 2026-12-15 18:19 UTC<br>
     Environment: Synthetic Offline Security Lab
 </p>
 
@@ -278,7 +215,7 @@ body {
 <h2>Detailed Security Findings</h2>
 
 <div class="table-wrapper">
-<table>
+<table aria-label="Synthetic security findings">
 <thead>
 <tr>
     <th>ID</th>
@@ -292,223 +229,223 @@ body {
 <tbody>
 
         <tr>
-            <td>1</td>
-            <td>IAM Security</td>
-            <td class="critical">
+            <td data-label="ID">1</td>
+            <td data-label="Module">IAM Security</td>
+            <td data-label="Severity" class="critical">
                 Critical
             </td>
-            <td>Broad IAM role</td>
-            <td>role: roles/owner; members: [&#x27;user:admin@example.com&#x27;]</td>
-            <td>Review excessive permissions and apply least privilege.</td>
+            <td data-label="Security finding">Broad IAM role</td>
+            <td data-label="Evidence">role: roles/owner; members: [&#x27;user:admin@example.com&#x27;]</td>
+            <td data-label="Recommendation">Review excessive permissions and apply least privilege.</td>
         </tr>
         
         <tr>
-            <td>2</td>
-            <td>IAM Security</td>
-            <td class="critical">
+            <td data-label="ID">2</td>
+            <td data-label="Module">IAM Security</td>
+            <td data-label="Severity" class="critical">
                 Critical
             </td>
-            <td>Public access detected</td>
-            <td>role: roles/storage.objectViewer; members: [&#x27;allUsers&#x27;]</td>
-            <td>Review excessive permissions and apply least privilege.</td>
+            <td data-label="Security finding">Public access detected</td>
+            <td data-label="Evidence">role: roles/storage.objectViewer; members: [&#x27;allUsers&#x27;]</td>
+            <td data-label="Recommendation">Review excessive permissions and apply least privilege.</td>
         </tr>
         
         <tr>
-            <td>3</td>
-            <td>Storage Security</td>
-            <td class="critical">
+            <td data-label="ID">3</td>
+            <td data-label="Module">Storage Security</td>
+            <td data-label="Severity" class="critical">
                 Critical
             </td>
-            <td>Public IAM access detected</td>
-            <td>role: roles/storage.objectViewer; member: allUsers</td>
-            <td>Review public access and enforce bucket security controls.</td>
+            <td data-label="Security finding">Public IAM access detected</td>
+            <td data-label="Evidence">role: roles/storage.objectViewer; member: allUsers</td>
+            <td data-label="Recommendation">Review public access and enforce bucket security controls.</td>
         </tr>
         
         <tr>
-            <td>4</td>
-            <td>Firewall Security</td>
-            <td class="critical">
+            <td data-label="ID">4</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="critical">
                 Critical
             </td>
-            <td>All inbound protocols publicly allowed</td>
-            <td>rule: allow-all-traffic</td>
-            <td>Restrict protocols and source ranges</td>
+            <td data-label="Security finding">All inbound protocols publicly allowed</td>
+            <td data-label="Evidence">rule: allow-all-traffic</td>
+            <td data-label="Recommendation">Restrict protocols and source ranges</td>
         </tr>
         
         <tr>
-            <td>5</td>
-            <td>IAM Security</td>
-            <td class="high">
+            <td data-label="ID">5</td>
+            <td data-label="Module">IAM Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Broad IAM role</td>
-            <td>role: roles/editor; members: [&#x27;user:developer@example.com&#x27;]</td>
-            <td>Review excessive permissions and apply least privilege.</td>
+            <td data-label="Security finding">Broad IAM role</td>
+            <td data-label="Evidence">role: roles/editor; members: [&#x27;user:developer@example.com&#x27;]</td>
+            <td data-label="Recommendation">Review excessive permissions and apply least privilege.</td>
         </tr>
         
         <tr>
-            <td>6</td>
-            <td>Storage Security</td>
-            <td class="high">
+            <td data-label="ID">6</td>
+            <td data-label="Module">Storage Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Public Access Prevention not enforced at bucket level</td>
-            <td></td>
-            <td>Review and enforce Public Access Prevention</td>
+            <td data-label="Security finding">Public Access Prevention not enforced at bucket level</td>
+            <td data-label="Evidence"></td>
+            <td data-label="Recommendation">Review and enforce Public Access Prevention</td>
         </tr>
         
         <tr>
-            <td>7</td>
-            <td>Audit Log Monitoring</td>
-            <td class="high">
+            <td data-label="ID">7</td>
+            <td data-label="Module">Audit Log Monitoring</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>IAM policy modification</td>
-            <td>method: SetIamPolicy; principal: admin@example.com; source_ip: 192.0.2.10; timestamp: 2026-12-14T10:00:00Z; status_code: 0</td>
-            <td>Investigate flagged activity and configure monitoring alerts.</td>
+            <td data-label="Security finding">IAM policy modification</td>
+            <td data-label="Evidence">method: SetIamPolicy; principal: admin@example.com; source_ip: 192.0.2.10; timestamp: 2026-12-14T10:00:00Z; status_code: 0</td>
+            <td data-label="Recommendation">Investigate flagged activity and configure monitoring alerts.</td>
         </tr>
         
         <tr>
-            <td>8</td>
-            <td>Audit Log Monitoring</td>
-            <td class="high">
+            <td data-label="ID">8</td>
+            <td data-label="Module">Audit Log Monitoring</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Service account key creation</td>
-            <td>method: google.iam.admin.v1.CreateServiceAccountKey; principal: developer@example.com; source_ip: 192.0.2.20; timestamp: 2026-12-14T10:05:00Z; status_code: 0</td>
-            <td>Investigate flagged activity and configure monitoring alerts.</td>
+            <td data-label="Security finding">Service account key creation</td>
+            <td data-label="Evidence">method: google.iam.admin.v1.CreateServiceAccountKey; principal: developer@example.com; source_ip: 192.0.2.20; timestamp: 2026-12-14T10:05:00Z; status_code: 0</td>
+            <td data-label="Recommendation">Investigate flagged activity and configure monitoring alerts.</td>
         </tr>
         
         <tr>
-            <td>9</td>
-            <td>Audit Log Monitoring</td>
-            <td class="high">
+            <td data-label="ID">9</td>
+            <td data-label="Module">Audit Log Monitoring</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Firewall rule creation</td>
-            <td>method: compute.firewalls.insert; principal: network-admin@example.com; source_ip: 192.0.2.30; timestamp: 2026-12-14T10:10:00Z; status_code: 0</td>
-            <td>Investigate flagged activity and configure monitoring alerts.</td>
+            <td data-label="Security finding">Firewall rule creation</td>
+            <td data-label="Evidence">method: compute.firewalls.insert; principal: network-admin@example.com; source_ip: 192.0.2.30; timestamp: 2026-12-14T10:10:00Z; status_code: 0</td>
+            <td data-label="Recommendation">Investigate flagged activity and configure monitoring alerts.</td>
         </tr>
         
         <tr>
-            <td>10</td>
-            <td>Audit Log Monitoring</td>
-            <td class="high">
+            <td data-label="ID">10</td>
+            <td data-label="Module">Audit Log Monitoring</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Storage bucket deletion</td>
-            <td>method: storage.buckets.delete; principal: developer@example.com; source_ip: 192.0.2.20; timestamp: 2026-12-14T10:15:00Z; status_code: 0</td>
-            <td>Investigate flagged activity and configure monitoring alerts.</td>
+            <td data-label="Security finding">Storage bucket deletion</td>
+            <td data-label="Evidence">method: storage.buckets.delete; principal: developer@example.com; source_ip: 192.0.2.20; timestamp: 2026-12-14T10:15:00Z; status_code: 0</td>
+            <td data-label="Recommendation">Investigate flagged activity and configure monitoring alerts.</td>
         </tr>
         
         <tr>
-            <td>11</td>
-            <td>Audit Log Monitoring</td>
-            <td class="high">
+            <td data-label="ID">11</td>
+            <td data-label="Module">Audit Log Monitoring</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Logging sink deletion</td>
-            <td>method: google.logging.v2.ConfigServiceV2.DeleteSink; principal: admin@example.com; source_ip: 192.0.2.10; timestamp: 2026-12-14T10:20:00Z; status_code: 0</td>
-            <td>Investigate flagged activity and configure monitoring alerts.</td>
+            <td data-label="Security finding">Logging sink deletion</td>
+            <td data-label="Evidence">method: google.logging.v2.ConfigServiceV2.DeleteSink; principal: admin@example.com; source_ip: 192.0.2.10; timestamp: 2026-12-14T10:20:00Z; status_code: 0</td>
+            <td data-label="Recommendation">Investigate flagged activity and configure monitoring alerts.</td>
         </tr>
         
         <tr>
-            <td>12</td>
-            <td>Firewall Security</td>
-            <td class="high">
+            <td data-label="ID">12</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Public SSH access</td>
-            <td>rule: allow-public-ssh; port: 22</td>
-            <td>Restrict trusted source ranges</td>
+            <td data-label="Security finding">Public SSH access</td>
+            <td data-label="Evidence">rule: allow-public-ssh; port: 22</td>
+            <td data-label="Recommendation">Restrict trusted source ranges</td>
         </tr>
         
         <tr>
-            <td>13</td>
-            <td>Firewall Security</td>
-            <td class="high">
+            <td data-label="ID">13</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Public RDP access</td>
-            <td>rule: allow-public-rdp; port: 3389</td>
-            <td>Restrict trusted source ranges</td>
+            <td data-label="Security finding">Public RDP access</td>
+            <td data-label="Evidence">rule: allow-public-rdp; port: 3389</td>
+            <td data-label="Recommendation">Restrict trusted source ranges</td>
         </tr>
         
         <tr>
-            <td>14</td>
-            <td>Firewall Security</td>
-            <td class="high">
+            <td data-label="ID">14</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Public MySQL access</td>
-            <td>rule: allow-public-database; port: 3306</td>
-            <td>Restrict trusted source ranges</td>
+            <td data-label="Security finding">Public MySQL access</td>
+            <td data-label="Evidence">rule: allow-public-database; port: 3306</td>
+            <td data-label="Recommendation">Restrict trusted source ranges</td>
         </tr>
         
         <tr>
-            <td>15</td>
-            <td>Firewall Security</td>
-            <td class="high">
+            <td data-label="ID">15</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Public PostgreSQL access</td>
-            <td>rule: allow-public-database; port: 5432</td>
-            <td>Restrict trusted source ranges</td>
+            <td data-label="Security finding">Public PostgreSQL access</td>
+            <td data-label="Evidence">rule: allow-public-database; port: 5432</td>
+            <td data-label="Recommendation">Restrict trusted source ranges</td>
         </tr>
         
         <tr>
-            <td>16</td>
-            <td>Firewall Security</td>
-            <td class="high">
+            <td data-label="ID">16</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="high">
                 High
             </td>
-            <td>Public Redis access</td>
-            <td>rule: allow-public-database; port: 6379</td>
-            <td>Restrict trusted source ranges</td>
+            <td data-label="Security finding">Public Redis access</td>
+            <td data-label="Evidence">rule: allow-public-database; port: 6379</td>
+            <td data-label="Recommendation">Restrict trusted source ranges</td>
         </tr>
         
         <tr>
-            <td>17</td>
-            <td>Storage Security</td>
-            <td class="medium">
+            <td data-label="ID">17</td>
+            <td data-label="Module">Storage Security</td>
+            <td data-label="Severity" class="medium">
                 Medium
             </td>
-            <td>Uniform Bucket-Level Access not enabled</td>
-            <td></td>
-            <td>Enable Uniform Bucket-Level Access</td>
+            <td data-label="Security finding">Uniform Bucket-Level Access not enabled</td>
+            <td data-label="Evidence"></td>
+            <td data-label="Recommendation">Enable Uniform Bucket-Level Access</td>
         </tr>
         
         <tr>
-            <td>18</td>
-            <td>Audit Log Monitoring</td>
-            <td class="medium">
+            <td data-label="ID">18</td>
+            <td data-label="Module">Audit Log Monitoring</td>
+            <td data-label="Severity" class="medium">
                 Medium
             </td>
-            <td>Repeated permission-denied events</td>
-            <td>principal: external@example.com; event_count: 3</td>
-            <td>Investigate flagged activity and configure monitoring alerts.</td>
+            <td data-label="Security finding">Repeated permission-denied events</td>
+            <td data-label="Evidence">principal: external@example.com; event_count: 3</td>
+            <td data-label="Recommendation">Investigate flagged activity and configure monitoring alerts.</td>
         </tr>
         
         <tr>
-            <td>19</td>
-            <td>Firewall Security</td>
-            <td class="medium">
+            <td data-label="ID">19</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="medium">
                 Medium
             </td>
-            <td>Firewall logging disabled</td>
-            <td>rule: allow-public-ssh</td>
-            <td>Review and enable firewall logging</td>
+            <td data-label="Security finding">Firewall logging disabled</td>
+            <td data-label="Evidence">rule: allow-public-ssh</td>
+            <td data-label="Recommendation">Review and enable firewall logging</td>
         </tr>
         
         <tr>
-            <td>20</td>
-            <td>Firewall Security</td>
-            <td class="medium">
+            <td data-label="ID">20</td>
+            <td data-label="Module">Firewall Security</td>
+            <td data-label="Severity" class="medium">
                 Medium
             </td>
-            <td>Firewall logging disabled</td>
-            <td>rule: allow-all-traffic</td>
-            <td>Review and enable firewall logging</td>
+            <td data-label="Security finding">Firewall logging disabled</td>
+            <td data-label="Evidence">rule: allow-all-traffic</td>
+            <td data-label="Recommendation">Review and enable firewall logging</td>
         </tr>
         
 </tbody>
