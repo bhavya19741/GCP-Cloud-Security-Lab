@@ -27,6 +27,27 @@ RECOMMENDATIONS = {
 }
 
 
+def validated_findings(data, filename):
+    """Reject inconsistent input before overwriting a previous report."""
+    if not isinstance(data, dict) or not isinstance(data.get("findings"), list):
+        raise ValueError(f"{filename}: expected a findings list")
+    rows = data["findings"]
+    count = data.get("total_findings")
+    if type(count) is not int or count != len(rows):
+        raise ValueError(f"{filename}: total_findings does not match rows")
+    for index, row in enumerate(rows, 1):
+        if not isinstance(row, dict) or not all(
+            isinstance(row.get(key), str) and row[key].strip()
+            for key in ("severity", "issue")
+        ):
+            raise ValueError(f"{filename}: invalid finding {index}")
+        if row["severity"].title() not in ("Critical", "High", "Medium", "Low"):
+            raise ValueError(f"{filename}: unsupported severity at row {index}")
+        if "recommendation" in row and not isinstance(row["recommendation"], str):
+            raise ValueError(f"{filename}: invalid recommendation at row {index}")
+    return rows
+
+
 def generate_report():
     findings = []
     module_counts = {}
@@ -42,7 +63,7 @@ def generate_report():
         with path.open("r", encoding="utf-8") as file:
             data = json.load(file)
 
-        module_findings = data.get("findings", [])
+        module_findings = validated_findings(data, filename)
         module_counts[module] = len(module_findings)
 
         for finding in module_findings:
