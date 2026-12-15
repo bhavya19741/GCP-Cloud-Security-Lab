@@ -5,17 +5,14 @@
 [![CI Status](https://github.com/bhavya19741/GCP-Cloud-Security-Lab/actions/workflows/security-tests.yml/badge.svg)](https://github.com/bhavya19741/GCP-Cloud-Security-Lab/actions)
 ![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-blue?logo=python)
 ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Security-4285F4?logo=googlecloud)
-![Tests](https://img.shields.io/badge/Tests-4%20Passed-brightgreen)
-![Bandit](https://img.shields.io/badge/Bandit-0%20Findings-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Environment](https://img.shields.io/badge/Environment-Offline%20Lab-orange)
-![Deployment](https://img.shields.io/badge/GitHub%20Pages-Deployed-success)
 
 ## Live Security Dashboard
 
 [![View Live Dashboard](https://img.shields.io/badge/View-Live%20Security%20Dashboard-0284C7?style=for-the-badge)](https://bhavya19741.github.io/GCP-Cloud-Security-Lab/)
 
-Explore the publicly deployed GCP Cloud Security Assessment Report.
+Explore the publicly deployed GCP Cloud Security Assessment Report. The table below records the December 14, 2026 lab run; it is not a live security status indicator.
 
 | Assessment Metric | Result |
 |---|---:|
@@ -158,7 +155,12 @@ cd GCP-Cloud-Security-Lab
 
 Python 3 is required.
 
-No external Python libraries are required.
+The audit scripts require no external Python libraries. For development and testing, install the dependencies in `requirements-dev.txt`.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -v
+```
 
 ## Usage
 
@@ -231,7 +233,9 @@ Detailed remediation recommendations are available in:
 - Storage Auditor: Sample test passed
 - Audit Log Analyzer: Sample test passed
 - Firewall Auditor: Sample test passed
-- Automated unit testing: Planned
+- Automated integration testing: 4 tests passed in the recorded run
+- GitHub Actions: Windows and Ubuntu, Python 3.12–3.14
+- Bandit: no findings in the recorded scan
 - Live GCP validation: Planned
 
 ## Limitations
@@ -246,8 +250,10 @@ Detailed remediation recommendations are available in:
 
 ## Future Roadmap
 
-- [ ] Automated unit testing
-- [ ] GitHub Actions CI pipeline
+- [x] Automated integration testing
+- [x] GitHub Actions CI pipeline
+- [x] Bandit static analysis
+- [ ] Expand unit and negative-case test coverage
 - [ ] Live GCP API integration
 - [ ] Service account security assessment
 - [ ] Cloud Security Command Center integration
