@@ -39,3 +39,17 @@ class PolicyReadTests(unittest.TestCase):
         self.response.json.return_value = {"bindings": None}
         with self.assertRaises(ValueError):
             summarize("lab-demo", self.factory)
+
+    def test_reject_incomplete_policy_entries(self):
+        for entry in [None, {}, {"role": "roles/viewer", "members": "allUsers"},
+                      {"role": "roles/viewer", "members": [""]},
+                      {"role": "roles/viewer", "members": [42]},
+                      {"members": ["allUsers"]}]:
+            with self.subTest(entry=entry):
+                self.response.json.return_value = {"bindings": [entry]}
+                with self.assertRaises(ValueError):
+                    summarize("lab-demo", self.factory)
+
+    def test_empty_policy_is_valid(self):
+        self.response.json.return_value = {"version": 1}
+        self.assertEqual(summarize("lab-demo", self.factory), {})

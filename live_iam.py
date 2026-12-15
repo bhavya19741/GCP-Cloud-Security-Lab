@@ -31,6 +31,17 @@ def summarize(project, session_factory=adc_session):
         policy = response.json()
     if not isinstance(policy, dict) or not isinstance(policy.get("bindings", []), list):
         raise ValueError("Invalid policy")
+    for binding in policy.get("bindings", []):
+        if not isinstance(binding, dict):
+            raise ValueError("Invalid binding")
+        role = binding.get("role")
+        members = binding.get("members")
+        if not isinstance(role, str) or not role.strip():
+            raise ValueError("Missing role")
+        if not isinstance(members, list) or not members or not all(
+            isinstance(member, str) and member.strip() for member in members
+        ):
+            raise ValueError("Invalid member list")
     findings = audit_iam_policy(policy)
     return dict(Counter(finding["severity"] for finding in findings))
 
