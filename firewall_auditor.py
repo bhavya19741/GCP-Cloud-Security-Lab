@@ -49,8 +49,12 @@ def audit_firewalls(rules):
         if direction != "INGRESS" or not allowed:
             continue
 
+        # Ingress defaults to any IPv4 source only when no selector is set.
+        implicit_ipv4 = not (
+            sources or rule.get("sourceTags") or rule.get("sourceServiceAccounts")
+        )
         public_access = (
-            "0.0.0.0/0" in sources
+            implicit_ipv4 or "0.0.0.0/0" in sources
             or "::/0" in sources
         )
 

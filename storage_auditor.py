@@ -10,19 +10,23 @@ def audit_storage(data):
     bucket = data.get("name", "Unknown Bucket")
     config = data.get("iamConfiguration", {})
 
-    # Check public IAM access
+    # Prevention can override a binding without removing it from the policy.
+    enforced = config.get("publicAccessPrevention") == "enforced"
     for binding in data.get("iamPolicy", {}).get("bindings", []):
         for member in binding.get("members", []):
             if member in ["allUsers", "allAuthenticatedUsers"]:
                 findings.append({
-                    "severity": "Critical",
-                    "issue": "Public IAM access detected",
+                    "severity": "Medium" if enforced else "Critical",
+                    "issue": (
+                        "Public binding blocked by bucket-level prevention"
+                        if enforced else "Public IAM access detected"
+                    ),
                     "role": binding.get("role"),
                     "member": member
                 })
 
     # Check Public Access Prevention
-    if config.get("publicAccessPrevention") != "enforced":
+    if not enforced:
         findings.append({
             "severity": "High",
             "issue": "Public Access Prevention not enforced at bucket level",
