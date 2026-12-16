@@ -15,6 +15,19 @@ PUBLIC_MEMBERS = {
 
 
 def audit_iam_policy(policy):
+    if not isinstance(policy, dict) or not isinstance(policy.get("bindings", []), list):
+        raise ValueError("Invalid policy")
+    for binding in policy.get("bindings", []):
+        if not isinstance(binding, dict):
+            raise ValueError("Invalid binding")
+        role = binding.get("role")
+        members = binding.get("members")
+        if not isinstance(role, str) or not role.strip():
+            raise ValueError("Missing role")
+        if not isinstance(members, list) or not members or not all(
+            isinstance(member, str) and member.strip() for member in members
+        ):
+            raise ValueError("Invalid member list")
     findings = []
 
     bindings = policy.get("bindings", [])
@@ -89,14 +102,8 @@ def main():
 
         print("\nReport saved: iam_audit_report.json")
 
-    except FileNotFoundError:
-        print("Error: Policy file not found.")
-
-    except json.JSONDecodeError:
-        print("Error: Invalid JSON file.")
-
-    except ValueError as error:
-        print("Error:", error)
+    except (OSError, ValueError):
+        parser.exit(2, "Unable to read a valid IAM policy.\n")
 
 
 if __name__ == "__main__":
