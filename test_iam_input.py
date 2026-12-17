@@ -11,3 +11,21 @@ class PolicyInput(unittest.TestCase):
     def test_valid_public(self):
         binding = {"role": "roles/viewer", "members": ["allUsers"]}
         self.assertEqual(audit_iam_policy({"bindings": [binding]})[0]["severity"], "Critical")
+
+
+class SummaryTests(unittest.TestCase):
+    def test_counts_only(self):
+        from unittest.mock import patch, mock_open
+        from io import StringIO
+        from iam_auditor import main
+        import json
+
+        data = {"bindings": [{"role": "roles/editor", "members": ["user:a@example.org"]}]}
+        with patch("sys.argv", ["iam_auditor.py", "example", "--summary"]), \
+             patch("builtins.open", mock_open(read_data=json.dumps(data))), \
+             patch("sys.stdout", new_callable=StringIO) as output, \
+             patch("pathlib.Path.write_text") as write:
+            main()
+            write.assert_not_called()
+            self.assertEqual(json.loads(output.getvalue()),
+                             {"Critical": 0, "High": 1, "Medium": 0, "Low": 0})

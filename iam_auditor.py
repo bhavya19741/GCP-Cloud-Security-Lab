@@ -66,6 +66,8 @@ def main():
         help="Path to exported IAM policy JSON"
     )
 
+    parser.add_argument("--summary", action="store_true",
+                        help="Print severity counts without writing a report")
     args = parser.parse_args()
 
     try:
@@ -76,6 +78,11 @@ def main():
             raise ValueError("IAM policy must be a JSON object.")
 
         findings = audit_iam_policy(policy)
+        if args.summary:
+            counts = {level: sum(row["severity"] == level for row in findings)
+                      for level in ("Critical", "High", "Medium", "Low")}
+            print(json.dumps(counts))
+            return
 
         print("\n===== GCP IAM SECURITY AUDIT =====")
         print("Total findings:", len(findings))

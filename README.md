@@ -36,3 +36,7 @@ The IAM rules flag owner/editor bindings and public principals. They do not eval
 ## Verification
 
 CI runs Pytest on Windows and Ubuntu, Bandit on source code and pip-audit against resolved runtime and development dependencies. The weekly run rechecks newly disclosed vulnerabilities. API tests inject a mock session and require no cloud credentials.
+
+## Review IAM totals privately
+
+Run `python iam_auditor.py sample_iam_policy.json --summary` for severity counts without principal names. This mode leaves any existing JSON report untouched. The dashboard will still use the previous report.
