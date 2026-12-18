@@ -36,3 +36,15 @@ class DashboardTests(unittest.TestCase):
             html = (Path(folder) / "security_assessment_report.html").read_text(encoding="utf-8")
             self.assertIn("&lt;example&gt;", html)
             self.assertIn("storage_audit_report.json", html)
+
+class CoverageTests(unittest.TestCase):
+    def test_missing_inputs_preserve_existing_file(self):
+        with TemporaryDirectory() as folder, patch.object(report, "BASE_DIR", Path(folder)):
+            output = Path(folder) / "security_assessment_report.html"
+            output.write_text("previous")
+            with self.assertRaises(ValueError):
+                report.generate_report()
+            (Path(folder) / "iam_audit_report.json").write_text('{"total_findings":0,"findings":[]}')
+            with self.assertRaises(ValueError):
+                report.generate_report(require_all=True)
+            self.assertEqual(output.read_text(), "previous")

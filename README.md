@@ -15,7 +15,7 @@ python iam_auditor.py sample_iam_policy.json
 python storage_auditor.py sample_storage_config.json
 python audit_log_analyzer.py sample_audit_logs.json
 python firewall_auditor.py sample_firewall_rules.json
-python report_generator.py
+python report_generator.py --require-all
 ```
 
 Open `security_assessment_report.html` locally. The public copy in `docs/index.html` should contain synthetic data only. Never commit real policies, credentials or logs.
@@ -40,3 +40,5 @@ CI runs Pytest on Windows and Ubuntu, Bandit on source code and pip-audit agains
 ## Review IAM totals privately
 
 Run `python iam_auditor.py sample_iam_policy.json --summary` for severity counts without principal names. This mode leaves any existing JSON report untouched. The dashboard will still use the previous report.
+
+Use `--require-all` to stop before replacing the HTML if any module report is missing. Without it, partial inputs produce a warning. Both modes reject an empty input directory. This check cannot detect stale reports.

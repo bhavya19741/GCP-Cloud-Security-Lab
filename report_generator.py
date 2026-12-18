@@ -1,4 +1,5 @@
 
+import argparse
 import json
 from pathlib import Path
 from collections import Counter
@@ -48,7 +49,7 @@ def validated_findings(data, filename):
     return rows
 
 
-def generate_report():
+def generate_report(require_all=False):
     findings = []
     module_counts = {}
     missing_reports = []
@@ -71,6 +72,9 @@ def generate_report():
                 **finding,
                 "module": module
             })
+
+    if not module_counts or (require_all and missing_reports):
+        raise ValueError("Missing reports: " + ", ".join(missing_reports))
 
     severity = Counter(
         finding.get("severity", "Unknown").title()
@@ -395,4 +399,9 @@ th:nth-child(3) {{ width: 7rem; }}
 
 
 if __name__ == "__main__":
-    generate_report()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-all", action="store_true", help="Require every module report")
+    try:
+        generate_report(require_all=parser.parse_args().require_all)
+    except ValueError as error:
+        parser.error(str(error))
