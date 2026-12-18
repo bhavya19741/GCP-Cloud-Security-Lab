@@ -29,3 +29,13 @@ class SummaryTests(unittest.TestCase):
             write.assert_not_called()
             self.assertEqual(json.loads(output.getvalue()),
                              {"Critical": 0, "High": 1, "Medium": 0, "Low": 0})
+
+class DuplicateKeys(unittest.TestCase):
+    def test_shadowed_bindings_and_members(self):
+        import json
+        from iam_auditor import unique_fields
+
+        for raw in ['{"bindings":[{}],"bindings":[]}',
+                    '{"bindings":[{"members":["allUsers"],"members":[]}]}']:
+            with self.assertRaises(ValueError):
+                json.loads(raw, object_pairs_hook=unique_fields)

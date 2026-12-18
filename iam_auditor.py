@@ -56,6 +56,13 @@ def audit_iam_policy(policy):
     return findings
 
 
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Ambiguous IAM policy")
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Offline Google Cloud IAM policy auditor"
@@ -72,7 +79,7 @@ def main():
 
     try:
         with open(args.file, "r", encoding="utf-8") as file:
-            policy = json.load(file)
+            policy = json.load(file, object_pairs_hook=unique_fields)
 
         if not isinstance(policy, dict):
             raise ValueError("IAM policy must be a JSON object.")
