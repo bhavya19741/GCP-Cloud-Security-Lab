@@ -1,5 +1,6 @@
 
 import argparse
+from tempfile import NamedTemporaryFile
 import json
 from pathlib import Path
 from collections import Counter
@@ -382,7 +383,13 @@ th:nth-child(3) {{ width: 7rem; }}
 """
 
     output = BASE_DIR / "security_assessment_report.html"
-    output.write_text(html, encoding="utf-8")
+    with NamedTemporaryFile(dir=output.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        temporary.write_text(html, encoding="utf-8")
+        temporary.replace(output)
+    finally:
+        temporary.unlink(missing_ok=True)
 
     print("\n===== GCP SECURITY ASSESSMENT =====")
     print("Modules processed:", len(module_counts))

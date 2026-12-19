@@ -48,3 +48,16 @@ class CoverageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.generate_report(require_all=True)
             self.assertEqual(output.read_text(), "previous")
+
+class PublicationTests(unittest.TestCase):
+    def test_failed_replace_preserves_dashboard(self):
+        with TemporaryDirectory() as folder, patch.object(report, "BASE_DIR", Path(folder)):
+            root = Path(folder)
+            output = root / "security_assessment_report.html"
+            output.write_text("original")
+            (root / "iam_audit_report.json").write_text('{"total_findings":0,"findings":[]}')
+            before = set(root.iterdir())
+            with patch.object(Path, "replace", side_effect=PermissionError), self.assertRaises(PermissionError):
+                report.generate_report()
+            self.assertEqual(output.read_text(), "original")
+            self.assertEqual(set(root.iterdir()), before)
