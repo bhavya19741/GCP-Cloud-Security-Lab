@@ -29,6 +29,13 @@ RECOMMENDATIONS = {
 }
 
 
+def unique_report_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate field in module report")
+    return fields
+
+
 def validated_findings(data, filename):
     """Reject inconsistent input before overwriting a previous report."""
     if not isinstance(data, dict) or not isinstance(data.get("findings"), list):
@@ -63,7 +70,7 @@ def generate_report(require_all=False):
             continue
 
         with path.open("r", encoding="utf-8") as file:
-            data = json.load(file)
+            data = json.load(file, object_pairs_hook=unique_report_fields)
 
         module_findings = validated_findings(data, filename)
         module_counts[module] = len(module_findings)

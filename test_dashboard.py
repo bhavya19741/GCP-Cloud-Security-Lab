@@ -61,3 +61,13 @@ class PublicationTests(unittest.TestCase):
                 report.generate_report()
             self.assertEqual(output.read_text(), "original")
             self.assertEqual(set(root.iterdir()), before)
+
+class AmbiguousEvidence(unittest.TestCase):
+    def test_duplicate_severity(self):
+        with TemporaryDirectory() as folder, patch.object(report, "BASE_DIR", Path(folder)):
+            source = Path(folder) / "iam_audit_report.json"
+            source.write_text('{"total_findings":1,"findings":[{"issue":"example",'
+                              '"severity":"Critical","severity":"Low"}]}')
+            with self.assertRaisesRegex(ValueError, "Duplicate field"):
+                report.generate_report()
+            self.assertFalse((Path(folder) / "security_assessment_report.html").exists())
