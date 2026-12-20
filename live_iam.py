@@ -4,7 +4,7 @@ from collections import Counter
 import json
 import re
 
-from iam_auditor import audit_iam_policy
+from iam_auditor import audit_iam_policy, unique_fields
 
 
 def adc_session():
@@ -28,7 +28,7 @@ def summarize(project, session_factory=adc_session):
         )
         if response.status_code != 200:
             raise RuntimeError(f"Policy read failed (HTTP {response.status_code})")
-        policy = response.json()
+        policy = response.json(object_pairs_hook=unique_fields)
     findings = audit_iam_policy(policy)
     return dict(Counter(finding["severity"] for finding in findings))
 

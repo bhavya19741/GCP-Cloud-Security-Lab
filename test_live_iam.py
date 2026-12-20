@@ -53,3 +53,10 @@ class PolicyReadTests(unittest.TestCase):
     def test_empty_policy_is_valid(self):
         self.response.json.return_value = {"version": 1}
         self.assertEqual(summarize("lab-demo", self.factory), {})
+
+    def test_duplicate_response_keys(self):
+        import json
+        raw = '{"bindings":[{"role":"roles/owner"}],"bindings":[]}'
+        self.response.json.side_effect = lambda **kwargs: json.loads(raw, **kwargs)
+        with self.assertRaises(ValueError):
+            summarize("lab-demo", self.factory)
