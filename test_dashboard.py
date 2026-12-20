@@ -71,3 +71,13 @@ class AmbiguousEvidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate field"):
                 report.generate_report()
             self.assertFalse((Path(folder) / "security_assessment_report.html").exists())
+
+class EvidenceNumbers(unittest.TestCase):
+    def test_invalid_values_do_not_publish(self):
+        with TemporaryDirectory() as folder, patch.object(report, "BASE_DIR", Path(folder)):
+            path = Path(folder) / "iam_audit_report.json"
+            for token in ("NaN", "Infinity", "-Infinity", "1e999"):
+                path.write_text('{"findings":[],"total_findings":0,"metric":' + token + '}')
+                with self.assertRaisesRegex(ValueError, "Non-finite"):
+                    report.generate_report()
+            self.assertFalse((Path(folder) / "security_assessment_report.html").exists())

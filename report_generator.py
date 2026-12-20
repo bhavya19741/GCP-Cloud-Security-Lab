@@ -1,6 +1,7 @@
 
 import argparse
 from tempfile import NamedTemporaryFile
+import math
 import json
 from pathlib import Path
 from collections import Counter
@@ -27,6 +28,13 @@ RECOMMENDATIONS = {
     "Firewall Security":
         "Restrict inbound traffic and review firewall logging."
 }
+
+
+def finite_number(token):
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("Non-finite evidence")
+    return value
 
 
 def unique_report_fields(pairs):
@@ -70,7 +78,8 @@ def generate_report(require_all=False):
             continue
 
         with path.open("r", encoding="utf-8") as file:
-            data = json.load(file, object_pairs_hook=unique_report_fields)
+            data = json.load(file, object_pairs_hook=unique_report_fields,
+                             parse_constant=finite_number, parse_float=finite_number)
 
         module_findings = validated_findings(data, filename)
         module_counts[module] = len(module_findings)
