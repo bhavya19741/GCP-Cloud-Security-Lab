@@ -22,10 +22,10 @@ def audit_iam_policy(policy):
             raise ValueError("Invalid binding")
         role = binding.get("role")
         members = binding.get("members")
-        if not isinstance(role, str) or not role.strip():
+        if not isinstance(role, str) or not role.strip() or role != role.strip():
             raise ValueError("Missing role")
         if not isinstance(members, list) or not members or not all(
-            isinstance(member, str) and member.strip() for member in members
+            isinstance(member, str) and member.strip() and member == member.strip() for member in members
         ):
             raise ValueError("Invalid member list")
     findings = []

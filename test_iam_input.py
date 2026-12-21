@@ -39,3 +39,10 @@ class DuplicateKeys(unittest.TestCase):
                     '{"bindings":[{"members":["allUsers"],"members":[]}]}']:
             with self.assertRaises(ValueError):
                 json.loads(raw, object_pairs_hook=unique_fields)
+
+class IdentifierTests(unittest.TestCase):
+    def test_padded_grants(self):
+        for role, member in [("roles/owner ", "user:a@example.org"),
+                             ("roles/viewer", " allUsers")]:
+            with self.assertRaises(ValueError):
+                audit_iam_policy({"bindings": [{"role": role, "members": [member]}]})

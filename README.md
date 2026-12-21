@@ -42,3 +42,5 @@ CI runs Pytest on Windows and Ubuntu, Bandit on source code and pip-audit agains
 Run `python iam_auditor.py sample_iam_policy.json --summary` for severity counts without principal names. This mode leaves any existing JSON report untouched. The dashboard will still use the previous report.
 
 Use `--require-all` to stop before replacing the HTML if any module report is missing. Without it, partial inputs produce a warning. Both modes reject an empty input directory. This check cannot detect stale reports.
+
+Leading or trailing whitespace in IAM roles or members stops the audit. Check the original export before interpreting a missing finding.
