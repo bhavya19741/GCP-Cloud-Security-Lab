@@ -44,3 +44,5 @@ Run `python iam_auditor.py sample_iam_policy.json --summary` for severity counts
 Use `--require-all` to stop before replacing the HTML if any module report is missing. Without it, partial inputs produce a warning. Both modes reject an empty input directory. This check cannot detect stale reports.
 
 Leading or trailing whitespace in IAM roles or members stops the audit. Check the original export before interpreting a missing finding.
+
+The read-only client treats a top-level API error as a failed read even with HTTP 200. It does not print the response body.

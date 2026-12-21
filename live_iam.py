@@ -29,6 +29,8 @@ def summarize(project, session_factory=adc_session):
         if response.status_code != 200:
             raise RuntimeError(f"Policy read failed (HTTP {response.status_code})")
         policy = response.json(object_pairs_hook=unique_fields)
+    if isinstance(policy, dict) and "error" in policy:
+        raise ValueError("Unexpected IAM error response")
     findings = audit_iam_policy(policy)
     return dict(Counter(finding["severity"] for finding in findings))
 

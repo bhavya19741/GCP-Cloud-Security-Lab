@@ -60,3 +60,8 @@ class PolicyReadTests(unittest.TestCase):
         self.response.json.side_effect = lambda **kwargs: json.loads(raw, **kwargs)
         with self.assertRaises(ValueError):
             summarize("lab-demo", self.factory)
+
+    def test_error_envelope_is_not_an_empty_policy(self):
+        self.response.json.return_value = {"error": {"message": "private detail"}}
+        with self.assertRaisesRegex(ValueError, "^Unexpected IAM error response$"):
+            summarize("lab-demo", self.factory)
