@@ -48,3 +48,5 @@ Leading or trailing whitespace in IAM roles or members stops the audit. Check th
 The read-only client treats a top-level API error as a failed read even with HTTP 200. It does not print the response body.
 
 The IAM audit rejects nonprintable role and member characters before displaying findings. This prevents embedded line breaks or terminal escapes from changing the console report.
+
+The offline IAM report is written beside its destination and replaced only after the write closes. A failed replacement leaves the previous report intact. Check the exit code before using it.

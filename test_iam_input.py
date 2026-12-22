@@ -52,3 +52,19 @@ class IdentifierTests(unittest.TestCase):
                              ("roles/editor", "user:a\nfake line")]:
             with self.assertRaises(ValueError):
                 audit_iam_policy({"bindings": [{"role": role, "members": [member]}]})
+
+class PublicationTests(unittest.TestCase):
+    def test_failed_replace_preserves_report(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from iam_auditor import write_report
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "report.json"
+            output.write_text("previous")
+            with patch.object(Path, "replace", side_effect=OSError), self.assertRaises(OSError):
+                write_report({}, output)
+            self.assertEqual(output.read_text(), "previous")
+            self.assertEqual(list(output.parent.iterdir()), [output])
+            write_report({}, output)
+            self.assertEqual(output.read_text(), "{}")

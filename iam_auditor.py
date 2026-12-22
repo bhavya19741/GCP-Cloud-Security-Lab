@@ -1,6 +1,7 @@
 
 import json
 import argparse
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 RISKY_ROLES = {
@@ -63,6 +64,19 @@ def unique_fields(pairs):
     return fields
 
 
+def write_report(report, output):
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
+                                delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(report, handle, indent=4)
+        temporary.replace(output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Offline Google Cloud IAM policy auditor"
@@ -109,15 +123,12 @@ def main():
             "findings": findings
         }
 
-        Path("iam_audit_report.json").write_text(
-            json.dumps(report, indent=4),
-            encoding="utf-8"
-        )
+        write_report(report, Path("iam_audit_report.json"))
 
         print("\nReport saved: iam_audit_report.json")
 
     except (OSError, ValueError):
-        parser.exit(2, "Unable to read a valid IAM policy.\n")
+        parser.exit(2, "Unable to read a valid IAM policy or save the report.\n")
 
 
 if __name__ == "__main__":
