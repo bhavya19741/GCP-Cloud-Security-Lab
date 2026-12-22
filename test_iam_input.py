@@ -46,3 +46,9 @@ class IdentifierTests(unittest.TestCase):
                              ("roles/viewer", " allUsers")]:
             with self.assertRaises(ValueError):
                 audit_iam_policy({"bindings": [{"role": role, "members": [member]}]})
+
+    def test_control_characters(self):
+        for role, member in [("roles/\x1b[2Jviewer", "allUsers"),
+                             ("roles/editor", "user:a\nfake line")]:
+            with self.assertRaises(ValueError):
+                audit_iam_policy({"bindings": [{"role": role, "members": [member]}]})

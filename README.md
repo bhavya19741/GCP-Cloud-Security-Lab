@@ -46,3 +46,5 @@ Use `--require-all` to stop before replacing the HTML if any module report is mi
 Leading or trailing whitespace in IAM roles or members stops the audit. Check the original export before interpreting a missing finding.
 
 The read-only client treats a top-level API error as a failed read even with HTTP 200. It does not print the response body.
+
+The IAM audit rejects nonprintable role and member characters before displaying findings. This prevents embedded line breaks or terminal escapes from changing the console report.
