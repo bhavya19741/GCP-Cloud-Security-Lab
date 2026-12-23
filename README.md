@@ -50,3 +50,5 @@ The read-only client treats a top-level API error as a failed read even with HTT
 The IAM audit rejects nonprintable role and member characters before displaying findings. This prevents embedded line breaks or terminal escapes from changing the console report.
 
 The offline IAM report is written beside its destination and replaced only after the write closes. A failed replacement leaves the previous report intact. Check the exit code before using it.
+
+Offline input must include a policy field (`bindings`, `version`, `etag` or `auditConfigs`). Use `{"bindings":[]}` for a synthetic empty policy. An empty object or API error exits 2 without emitting a clean summary.

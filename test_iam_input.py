@@ -68,3 +68,17 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(list(output.parent.iterdir()), [output])
             write_report({}, output)
             self.assertEqual(output.read_text(), "{}")
+
+class ExportTests(unittest.TestCase):
+    def test_unrelated_export_never_returns_zero_findings(self):
+        from unittest.mock import patch, mock_open
+        from io import StringIO
+        from iam_auditor import main
+        for raw in ('{"error":{},"bindings":[]}', '{"binding":[]}', '{}'):
+            with patch("sys.argv", ["audit", "fixture", "--summary"]), \
+                 patch("builtins.open", mock_open(read_data=raw)), \
+                 patch("sys.stdout", new_callable=StringIO) as output, \
+                 patch("sys.stderr", new_callable=StringIO), self.assertRaises(SystemExit) as err:
+                main()
+            self.assertEqual(err.exception.code, 2)
+            self.assertEqual(output.getvalue(), "")

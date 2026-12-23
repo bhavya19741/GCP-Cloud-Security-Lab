@@ -95,7 +95,8 @@ def main():
         with open(args.file, "r", encoding="utf-8") as file:
             policy = json.load(file, object_pairs_hook=unique_fields)
 
-        if not isinstance(policy, dict):
+        if (not isinstance(policy, dict) or "error" in policy or
+                not {"bindings", "version", "etag", "auditConfigs"}.intersection(policy)):
             raise ValueError("IAM policy must be a JSON object.")
 
         findings = audit_iam_policy(policy)
@@ -127,7 +128,7 @@ def main():
 
         print("\nReport saved: iam_audit_report.json")
 
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         parser.exit(2, "Unable to read a valid IAM policy or save the report.\n")
 
 
