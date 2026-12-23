@@ -81,3 +81,16 @@ class EvidenceNumbers(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Non-finite"):
                     report.generate_report()
             self.assertFalse((Path(folder) / "security_assessment_report.html").exists())
+
+class RedactionTests(unittest.TestCase):
+    def test_no_custom_fields_in_html(self):
+        with TemporaryDirectory() as folder, patch.object(report, "BASE_DIR", Path(folder)):
+            row = {"severity": "High", "issue": "private-issue", "members": ["private-user"],
+                   "recommendation": "private-advice"}
+            data = {"findings": [row], "total_findings": 1}
+            (Path(folder) / "iam_audit_report.json").write_text(json.dumps(data))
+            report.generate_report(redact=True)
+            html = (Path(folder) / "security_assessment_report.html").read_text(encoding="utf-8")
+            self.assertNotIn("private-", html)
+            self.assertIn("Finding details withheld", html)
+            self.assertIn("High", html)

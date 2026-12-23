@@ -52,3 +52,5 @@ The IAM audit rejects nonprintable role and member characters before displaying 
 The offline IAM report is written beside its destination and replaced only after the write closes. A failed replacement leaves the previous report intact. Check the exit code before using it.
 
 Offline input must include a policy field (`bindings`, `version`, `etag` or `auditConfigs`). Use `{"bindings":[]}` for a synthetic empty policy. An empty object or API error exits 2 without emitting a clean summary.
+
+Run `python report_generator.py --redact` to replace the usual HTML output with a version that omits evidence, issue text and custom recommendations. Module names, severity, counts and built-in advice remain visible. Source JSON stays unchanged.

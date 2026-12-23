@@ -65,7 +65,7 @@ def validated_findings(data, filename):
     return rows
 
 
-def generate_report(require_all=False):
+def generate_report(require_all=False, *, redact=False):
     findings = []
     module_counts = {}
     missing_reports = []
@@ -135,6 +135,11 @@ def generate_report(require_all=False):
                 "issue", "recommendation"
             ]
         )
+
+        if redact:
+            issue = "Finding details withheld"
+            details = "Withheld"
+            recommendation = RECOMMENDATIONS[module]
 
         rows += f"""
         <tr>
@@ -424,7 +429,9 @@ th:nth-child(3) {{ width: 7rem; }}
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-all", action="store_true", help="Require every module report")
+    parser.add_argument("--redact", action="store_true", help="Omit custom text and evidence")
+    args = parser.parse_args()
     try:
-        generate_report(require_all=parser.parse_args().require_all)
+        generate_report(require_all=args.require_all, redact=args.redact)
     except ValueError as error:
         parser.error(str(error))
