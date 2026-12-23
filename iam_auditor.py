@@ -37,10 +37,17 @@ def audit_iam_policy(policy):
         role = binding.get("role", "unknown")
         members = binding.get("members", [])
 
+        conditional = "condition" in binding
+        if conditional:
+            condition = binding["condition"]
+            if (not isinstance(condition, dict) or not isinstance(condition.get("expression"), str)
+                    or not condition["expression"].strip()):
+                raise ValueError("Invalid IAM condition")
+
         if role in RISKY_ROLES:
             findings.append({
                 "severity": RISKY_ROLES[role],
-                "issue": "Broad IAM role",
+                "issue": "Conditional broad IAM role" if conditional else "Broad IAM role",
                 "role": role,
                 "members": members
             })
@@ -49,7 +56,7 @@ def audit_iam_policy(policy):
             if member in PUBLIC_MEMBERS:
                 findings.append({
                     "severity": "Critical",
-                    "issue": "Public access detected",
+                    "issue": "Conditional public grant" if conditional else "Public access detected",
                     "role": role,
                     "members": [member]
                 })

@@ -54,3 +54,5 @@ The offline IAM report is written beside its destination and replaced only after
 Offline input must include a policy field (`bindings`, `version`, `etag` or `auditConfigs`). Use `{"bindings":[]}` for a synthetic empty policy. An empty object or API error exits 2 without emitting a clean summary.
 
 Run `python report_generator.py --redact` to replace the usual HTML output with a version that omits evidence, issue text and custom recommendations. Module names, severity, counts and built-in advice remain visible. Source JSON stays unchanged.
+
+Conditional grants keep their review severity but are labeled separately in detailed IAM findings. The auditor checks for a nonempty expression without copying or evaluating it. Review the condition in the original policy before inferring effective access.

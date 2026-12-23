@@ -82,3 +82,15 @@ class ExportTests(unittest.TestCase):
                 main()
             self.assertEqual(err.exception.code, 2)
             self.assertEqual(output.getvalue(), "")
+
+class ConditionalTests(unittest.TestCase):
+    def test_condition_is_labeled_without_copying_expression(self):
+        grant = {"role": "roles/editor", "members": ["allUsers"],
+                 "condition": {"expression": "resource.name == 'fixture-only'"}}
+        findings = audit_iam_policy({"bindings": [grant]})
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all(row["issue"].startswith("Conditional") for row in findings))
+        self.assertNotIn("fixture-only", str(findings))
+        grant["condition"] = {}
+        with self.assertRaises(ValueError):
+            audit_iam_policy({"bindings": [grant]})
