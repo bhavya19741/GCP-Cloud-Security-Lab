@@ -56,3 +56,5 @@ Offline input must include a policy field (`bindings`, `version`, `etag` or `aud
 Run `python report_generator.py --redact` to replace the usual HTML output with a version that omits evidence, issue text and custom recommendations. Module names, severity, counts and built-in advice remain visible. Source JSON stays unchanged.
 
 Conditional grants keep their review severity but are labeled separately in detailed IAM findings. The auditor checks for a nonempty expression without copying or evaluating it. Review the condition in the original policy before inferring effective access.
+
+The live reader requires a recognizable policy field and checks explicit versions against 0, 1 and 3. An empty object is treated as inconclusive. An explicit empty bindings list is accepted.

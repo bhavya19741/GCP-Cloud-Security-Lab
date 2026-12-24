@@ -31,6 +31,10 @@ def summarize(project, session_factory=adc_session):
         policy = response.json(object_pairs_hook=unique_fields)
     if isinstance(policy, dict) and "error" in policy:
         raise ValueError("Unexpected IAM error response")
+    if not isinstance(policy, dict) or not {"bindings", "version", "etag", "auditConfigs"}.intersection(policy):
+        raise ValueError("Expected IAM policy fields")
+    if "version" in policy and (type(policy["version"]) is not int or policy["version"] not in (0, 1, 3)):
+        raise ValueError("Unsupported policy version")
     findings = audit_iam_policy(policy)
     return dict(Counter(finding["severity"] for finding in findings))
 

@@ -65,3 +65,11 @@ class PolicyReadTests(unittest.TestCase):
         self.response.json.return_value = {"error": {"message": "private detail"}}
         with self.assertRaisesRegex(ValueError, "^Unexpected IAM error response$"):
             summarize("lab-demo", self.factory)
+
+    def test_unrecognized_success_body(self):
+        for body in ({}, {"binding": []}, {"version": True}, {"version": "3"}, {"version": 2}):
+            self.response.json.return_value = body
+            with self.assertRaises(ValueError):
+                summarize("lab-demo", self.factory)
+        self.response.json.return_value = {"bindings": [], "version": 3}
+        self.assertEqual(summarize("lab-demo", self.factory), {})
