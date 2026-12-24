@@ -107,3 +107,11 @@ class SeverityGateTests(unittest.TestCase):
                  patch("sys.stdout", new_callable=StringIO) as output:
                 self.assertEqual(main(), expected)
                 self.assertNotIn("demo@", output.getvalue())
+
+class PrivilegedGrantTests(unittest.TestCase):
+    def test_privileged_roles_and_viewer_control(self):
+        for role in ("roles/iam.serviceAccountTokenCreator", "roles/resourcemanager.projectIamAdmin",
+                     "roles/viewer"):
+            policy = {"bindings": [{"role": role, "members": ["user:demo@example.org"]}]}
+            rows = audit_iam_policy(policy)
+            self.assertEqual([row["severity"] for row in rows], [] if role == "roles/viewer" else ["High"])

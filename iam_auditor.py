@@ -6,7 +6,9 @@ from pathlib import Path
 
 RISKY_ROLES = {
     "roles/owner": "Critical",
-    "roles/editor": "High"
+    "roles/editor": "High",
+    "roles/resourcemanager.projectIamAdmin": "High",
+    "roles/iam.serviceAccountTokenCreator": "High"
 }
 
 PUBLIC_MEMBERS = {
@@ -45,9 +47,13 @@ def audit_iam_policy(policy):
                 raise ValueError("Invalid IAM condition")
 
         if role in RISKY_ROLES:
+            label = {
+                "roles/resourcemanager.projectIamAdmin": "Project IAM administration",
+                "roles/iam.serviceAccountTokenCreator": "Service account token creation",
+            }.get(role, "Broad IAM role")
             findings.append({
                 "severity": RISKY_ROLES[role],
-                "issue": "Conditional broad IAM role" if conditional else "Broad IAM role",
+                "issue": "Conditional " + label.lower() if conditional else label,
                 "role": role,
                 "members": members
             })
