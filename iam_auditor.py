@@ -96,6 +96,8 @@ def main():
 
     parser.add_argument("--summary", action="store_true",
                         help="Print severity counts without writing a report")
+    levels = ("Critical", "High", "Medium", "Low")
+    parser.add_argument("--fail-on", choices=levels, help="Exit 1 at or above this severity")
     args = parser.parse_args()
 
     try:
@@ -107,11 +109,14 @@ def main():
             raise ValueError("IAM policy must be a JSON object.")
 
         findings = audit_iam_policy(policy)
+        status = int(bool(args.fail_on) and any(
+            levels.index(row["severity"]) <= levels.index(args.fail_on) for row in findings
+        ))
         if args.summary:
             counts = {level: sum(row["severity"] == level for row in findings)
                       for level in ("Critical", "High", "Medium", "Low")}
             print(json.dumps(counts))
-            return
+            return status
 
         print("\n===== GCP IAM SECURITY AUDIT =====")
         print("Total findings:", len(findings))
@@ -134,10 +139,11 @@ def main():
         write_report(report, Path("iam_audit_report.json"))
 
         print("\nReport saved: iam_audit_report.json")
+        return status
 
     except (OSError, ValueError, RecursionError):
         parser.exit(2, "Unable to read a valid IAM policy or save the report.\n")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

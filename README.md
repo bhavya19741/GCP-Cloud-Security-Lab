@@ -58,3 +58,5 @@ Run `python report_generator.py --redact` to replace the usual HTML output with 
 Conditional grants keep their review severity but are labeled separately in detailed IAM findings. The auditor checks for a nonempty expression without copying or evaluating it. Review the condition in the original policy before inferring effective access.
 
 The live reader requires a recognizable policy field and checks explicit versions against 0, 1 and 3. An empty object is treated as inconclusive. An explicit empty bindings list is accepted.
+
+Run `python iam_auditor.py policy.json --summary --fail-on High` for an offline CI check. High or Critical findings exit 1, invalid input exits 2, and a valid policy below threshold exits 0. Without the flag, findings do not affect exit status.

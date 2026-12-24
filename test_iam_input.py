@@ -94,3 +94,16 @@ class ConditionalTests(unittest.TestCase):
         grant["condition"] = {}
         with self.assertRaises(ValueError):
             audit_iam_policy({"bindings": [grant]})
+
+class SeverityGateTests(unittest.TestCase):
+    def test_summary_threshold(self):
+        from unittest.mock import patch, mock_open
+        from io import StringIO
+        from iam_auditor import main
+        raw = '{"bindings":[{"role":"roles/editor","members":["user:demo@example.org"]}]}'
+        for level, expected in [("Critical", 0), ("High", 1), ("Low", 1)]:
+            with patch("sys.argv", ["audit", "fixture", "--summary", "--fail-on", level]), \
+                 patch("builtins.open", mock_open(read_data=raw)), \
+                 patch("sys.stdout", new_callable=StringIO) as output:
+                self.assertEqual(main(), expected)
+                self.assertNotIn("demo@", output.getvalue())
