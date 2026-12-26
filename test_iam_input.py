@@ -115,3 +115,16 @@ class PrivilegedGrantTests(unittest.TestCase):
             policy = {"bindings": [{"role": role, "members": ["user:demo@example.org"]}]}
             rows = audit_iam_policy(policy)
             self.assertEqual([row["severity"] for row in rows], [] if role == "roles/viewer" else ["High"])
+
+class ExemptionTests(unittest.TestCase):
+    def test_count_only_and_malformed_exemptions(self):
+        log = {"logType": "DATA_READ", "exemptedMembers": ["user:a@example.org"] * 2}
+        policy = {"auditConfigs": [{"service": "allServices", "auditLogConfigs": [log]}]}
+        findings = audit_iam_policy(policy)
+        self.assertEqual(findings[0]["exempt_count"], 1)
+        self.assertNotIn("example.org", str(findings))
+        log["exemptedMembers"] = []
+        self.assertEqual(audit_iam_policy(policy), [])
+        log["exemptedMembers"] = "invalid"
+        with self.assertRaises(ValueError):
+            audit_iam_policy(policy)

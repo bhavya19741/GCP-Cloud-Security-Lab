@@ -62,3 +62,5 @@ The live reader requires a recognizable policy field and checks explicit version
 Run `python iam_auditor.py policy.json --summary --fail-on High` for an offline CI check. High or Critical findings exit 1, invalid input exits 2, and a valid policy below threshold exits 0. Without the flag, findings do not affect exit status.
 
 The lab treats project IAM administrator and service account token creator bindings as High review priorities. Check scope, intended principals and conditions. A role match does not establish effective access or misuse.
+
+Each audit log configuration with exempted members raises one Medium finding. The finding counts distinct principals without copying their identities. Check the original service and log type before judging coverage. Inherited policies are outside this check.

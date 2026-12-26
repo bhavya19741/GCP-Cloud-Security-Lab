@@ -32,6 +32,22 @@ def audit_iam_policy(policy):
         ):
             raise ValueError("Invalid member list")
     findings = []
+    configs = policy.get("auditConfigs", [])
+    if not isinstance(configs, list):
+        raise ValueError("Invalid audit configuration")
+    for config in configs:
+        logs = config.get("auditLogConfigs", []) if isinstance(config, dict) else None
+        if not isinstance(logs, list):
+            raise ValueError("Invalid log configuration")
+        for log in logs:
+            exempt = log.get("exemptedMembers", []) if isinstance(log, dict) else None
+            if not isinstance(exempt, list) or not all(
+                isinstance(member, str) and member.strip() for member in exempt
+            ):
+                raise ValueError("Invalid audit exemptions")
+            if exempt:
+                findings.append({"severity": "Medium", "issue": "Audit logging exemptions",
+                                 "exempt_count": len(set(exempt))})
 
     bindings = policy.get("bindings", [])
 
@@ -134,6 +150,9 @@ def main():
             print(f"\nFinding #{index}")
             print("Severity:", finding["severity"])
             print("Issue:", finding["issue"])
+            if "exempt_count" in finding:
+                print("Exempt principals:", finding["exempt_count"])
+                continue
             print("Role:", finding["role"])
             print("Members:", ", ".join(finding["members"]))
 
