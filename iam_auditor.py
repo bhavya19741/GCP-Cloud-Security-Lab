@@ -20,6 +20,8 @@ PUBLIC_MEMBERS = {
 def audit_iam_policy(policy):
     if not isinstance(policy, dict) or not isinstance(policy.get("bindings", []), list):
         raise ValueError("Invalid policy")
+    if "version" in policy and (type(policy["version"]) is not int or policy["version"] not in (0, 1, 3)):
+        raise ValueError("Unsupported IAM version")
     for binding in policy.get("bindings", []):
         if not isinstance(binding, dict):
             raise ValueError("Invalid binding")
@@ -86,6 +88,10 @@ def audit_iam_policy(policy):
     return findings
 
 
+def reject_constant(token):
+    raise ValueError("Nonstandard JSON constant")
+
+
 def unique_fields(pairs):
     fields = dict(pairs)
     if len(fields) != len(pairs):
@@ -124,7 +130,7 @@ def main():
 
     try:
         with open(args.file, "r", encoding="utf-8") as file:
-            policy = json.load(file, object_pairs_hook=unique_fields)
+            policy = json.load(file, object_pairs_hook=unique_fields, parse_constant=reject_constant)
 
         if (not isinstance(policy, dict) or "error" in policy or
                 not {"bindings", "version", "etag", "auditConfigs"}.intersection(policy)):

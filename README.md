@@ -64,3 +64,5 @@ Run `python iam_auditor.py policy.json --summary --fail-on High` for an offline 
 The lab treats project IAM administrator and service account token creator bindings as High review priorities. Check scope, intended principals and conditions. A role match does not establish effective access or misuse.
 
 Each audit log configuration with exempted members raises one Medium finding. The finding counts distinct principals without copying their identities. Check the original service and log type before judging coverage. Inherited policies are outside this check.
+
+Offline policies with an explicit version require integer 0, 1 or 3, matching the live reader. Nonstandard JSON constants such as `NaN` stop the offline audit.

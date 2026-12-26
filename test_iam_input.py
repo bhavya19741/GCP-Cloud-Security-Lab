@@ -128,3 +128,15 @@ class ExemptionTests(unittest.TestCase):
         log["exemptedMembers"] = "invalid"
         with self.assertRaises(ValueError):
             audit_iam_policy(policy)
+
+class ExportVersionTests(unittest.TestCase):
+    def test_version_types_and_constants(self):
+        from iam_auditor import reject_constant
+        import json
+        for version in (True, 2, "3", None):
+            with self.assertRaises(ValueError):
+                audit_iam_policy({"version": version, "bindings": []})
+        for version in (0, 1, 3):
+            self.assertEqual(audit_iam_policy({"version": version}), [])
+        with self.assertRaises(ValueError):
+            json.loads('{"bindings":[],"extra":NaN}', parse_constant=reject_constant)
